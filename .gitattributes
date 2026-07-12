@@ -1,0 +1,6 @@
+# Normalize line endings in the repo; check out as-is per platform default.
+* text=auto
+*.lua text
+*.toc text
+*.ps1 text
+*.md text
