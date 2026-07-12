@@ -3,7 +3,7 @@
 # After deploying, type /reload in-game (keep /console scriptErrors 1 on while testing).
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$src = Join-Path $repo 'AscensionTreasures_v0.5'
+$src = $repo
 $dst = 'C:\Ascension\Launcher\resources\ascension-live\Interface\AddOns'
 
 if (-not (Test-Path $dst)) { throw "AddOns folder not found: $dst" }

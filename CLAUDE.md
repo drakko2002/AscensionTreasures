@@ -117,11 +117,11 @@ Ascension ships a **modified TomTom r240**. Its API differs from stock wrath Tom
   HandyNotes 1.1.5, HandyNotes_Ascension_POI, GatherMate2(+_Data), Routes,
   SilverDragon, Storyline, pfQuest — all in
   `C:\Ascension\Launcher\resources\ascension-live\Interface\AddOns`.
-  LootCollector is extracted at `references/LootCollector` in this repo
-  (gitignored; Detect/Toast/ProximityList patterns, plus Arrow.lua compass and
-  Comm/DBSync sync references). Distilled source analysis lives in
-  `docs/api-notes.md`; the v0.5 bug review + in-game verification checklist in
-  `docs/v0.5-findings.md` (2026-07-12).
+  Local samples live in `StudyMaterial/` at the repo root (gitignored, always):
+  LootCollector 0.8.1 (Detect/Toast/ProximityList patterns, plus Arrow.lua
+  compass and Comm/DBSync sync references) and HandyNotes v1.1.5. Distilled
+  source analysis lives in `docs/api-notes.md`; the v0.5 bug review + in-game
+  verification checklist in `docs/v0.5-findings.md` (2026-07-12).
 
 ## Roadmap / intentions
 

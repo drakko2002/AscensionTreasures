@@ -12,7 +12,7 @@ Desktop.ini
 .idea/
 
 # Third-party reference addons (study material, not ours to redistribute)
-references/
+StudyMaterial/
 
 # Local scratch
 scratch/
