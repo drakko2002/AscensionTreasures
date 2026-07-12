@@ -1,6 +1,9 @@
 # AscensionTreasures
 
-Adventure-assistant addons for **Project Ascension** (WotLK 3.3.5a client, Interface 30300, Lua 5.1):
+> **Client target: [Project Ascension](https://ascension.gg) — WotLK 3.3.5a, Interface 30300.**
+> Not compatible with retail or stock wrath servers.
+
+Adventure-assistant addons for Project Ascension (Lua 5.1):
 
 - **AscensionTreasures** — guides you to Worldforged treasure objects: per-zone TomTom
   waypoints, personal found-progress tracking, automatic pickup detection by loot scanning.
@@ -28,6 +31,18 @@ data provenance, roadmap). Short version:
 Hard rules: Lua 5.1 only (no `C_Timer`, no retail `C_Map`), folder name must equal the
 `.toc` filename, all cross-addon calls wrapped in `pcall`, and never "fix" Blizzard's
 intentional mapFile typos in `data.lua` ("Aszhara", "Hilsbrad").
+
+## Credits & data sources
+
+- Treasure coordinates converted from
+  [HandyNotes_Ascension_POI](https://github.com/ascensionhandynotespoi/HandyNotes_Ascension_POI)
+  (community-maintained Worldforged POI database) — see `SOURCES.md` for the full
+  provenance and conversion notes.
+- Item metadata: the community "World Forge Item List" spreadsheet.
+- Visual coordinate verification: [Bronzebeard Maps](https://bronzebeardmaps.pages.dev/).
+- Study references (patterns, no copied code): TomTom, HandyNotes, LootCollector
+  (StepOnLegos version), APIDocumentation. TomTom is an *optional* runtime integration,
+  never bundled.
 
 ## Roadmap
 

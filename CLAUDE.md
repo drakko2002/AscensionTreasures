@@ -61,6 +61,11 @@ Ascension ships a **modified TomTom r240**. Its API differs from stock wrath Tom
 
 ## Data provenance (data.lua)
 
+Full provenance, coordinate-encoding anomalies, external references, and the
+**Ascension custom subzone-map issue** (lowercase mapFiles like `coldridgevalley`
+where parent-zone data must not be naively loaded) live in **`SOURCES.md`** —
+read it before touching data.lua or writing map/position code.
+
 - 1830 points across 40 Eastern Kingdoms/Kalimdor zones. Format:
   `AscensionTreasures_Data[mapFile] = { {x=?, y=?, desc="?"}, ... }`, coords 0–100.
 - Converted from `HandyNotes_Ascension_POI/Data.lua` (coord-packed keys
