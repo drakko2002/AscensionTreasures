@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: Ascension Treasures
+## Notes: Auto-loads the current zone's Worldforged waypoints into TomTom, with auto-found detection
+## Author: Cesar
+## Version: 0.5
+## OptionalDeps: TomTom
+## SavedVariables: AscensionTreasuresDB
+
+data.lua
+core.lua

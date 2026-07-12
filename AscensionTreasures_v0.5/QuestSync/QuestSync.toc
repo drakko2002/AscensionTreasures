@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: QuestSync
+## Notes: Shares party quest logs so you always know who is on which quest
+## Author: Cesar
+## Version: 0.3
+
+QuestSync.lua
