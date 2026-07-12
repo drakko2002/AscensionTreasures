@@ -14,9 +14,11 @@ Claude (chat) and Cesar built v0.3→v0.5 together; this file carries that conte
 
 ## Environment constraints (violating these breaks the addon silently)
 
-- Lua **5.1** only. No `C_Timer`, no `RegisterAddonMessagePrefix`, no retail
-  `C_Map`. Use hidden frames with `OnUpdate` for timers. Validate every touched
-  file with `luac5.1 -p` before considering a change done.
+- Lua **5.1** only. No `RegisterAddonMessagePrefix`, no retail `C_Map`. Use
+  hidden frames with `OnUpdate` for timers. (`C_Timer` may actually exist —
+  shipped Ascension addons call `C_Timer.After` bare ~270× with no polyfill;
+  verify `/dump C_Timer` in-game before relying on it either way.) Validate
+  every touched file with `luac5.1 -p` before considering a change done.
 - One folder per addon; **folder name must equal the .toc filename** or the
   client silently ignores the addon (this bug shipped once — never again).
 - The authoritative API reference is the **APIDocumentation** addon in the user's
@@ -39,11 +41,15 @@ Ascension ships a **modified TomTom r240**. Its API differs from stock wrath Tom
   custom_callbacks, silent, crazy)` — **z must be the MapAreaID from
   `GetCurrentMapAreaID()`**, not the `GetCurrentMapZone()` index. The fork
   resolves it via `C_WorldMap.GetMapFileByAreaID(z)`. Wrong z = nil return or
-  waypoints in the wrong zone. Returns a uid table; duplicate desc+coord returns
-  the existing uid.
+  waypoints in the wrong zone. Returns a uid (plain **integer** from a counter,
+  not a table — source-verified); duplicate desc+coord returns the existing uid.
 - We call it with `persistent=false, silent=true, crazy=false`, then
   `TomTom:SetClosestWaypoint()` once per zone load so the arrow points at the
   nearest treasure without thrashing.
+- Even with our args, the fork installs its default distance callbacks: profile
+  `cleardistance` (stock default 10 yd) **auto-removes any waypoint the player
+  approaches** — likely deletes treasure waypoints before looting and stales
+  `activeUIDs`. Verify Cesar's live profile; details in `docs/api-notes.md`.
 - `TomTom:RemoveWaypoint(uid)` for individual removal (we track
   `activeUIDs[coordKey] = uid`).
 - Fallback path: if the API is missing/fails, we locate the `/way` slash handler
@@ -81,8 +87,9 @@ Ascension ships a **modified TomTom r240**. Its API differs from stock wrath Tom
   you're standing on the object); `CHAT_MSG_LOOT` filtered to self-loot via
   `LOOT_ITEM_SELF` / `LOOT_ITEM_PUSHED_SELF` / `LOOT_ITEM_CREATED_SELF` global
   strings converted to patterns; item link scanned with a hidden GameTooltip for
-  the "worldforged" line (cached per link; one 0.6s retry when tooltip says
-  "Retrieving item information..."); nearest pending treasure within
+  the "worldforged" line (cached per link; a 0.6s re-arm loop when the tooltip
+  says "Retrieving item information..." — unbounded in v0.5, NOT the intended
+  single retry; see docs/v0.5-findings.md #5/#15); nearest pending treasure within
   `FOUND_RADIUS = 1.5` map units of the loot position gets committed and its
   single waypoint removed.
 - Slash: `/treasures [load] | found | progress | reset | auto on|off |
@@ -94,7 +101,10 @@ Ascension ships a **modified TomTom r240**. Its API differs from stock wrath Tom
 
 ## Dev & test workflow
 
-- Syntax gate: `luac5.1 -p <file>` on every change.
+- Syntax gate: `luac5.1 -p <file>` on every change. `tools\check.ps1` runs it
+  plus luacheck (`.luacheckrc`) over everything; toolchain lives at
+  `C:\Users\drakk\tools\lua51` (reproducible via `tools\setup-dev.ps1`);
+  `tools\deploy.ps1` mirrors both addons into the game AddOns folder.
 - Headless smoke tests: run `lua5.1` with stubbed WoW API — stub
   `DEFAULT_CHAT_FRAME`, `CreateFrame` (capture OnEvent/OnUpdate), `TomTom`
   (replicate fork semantics: **AddZWaypoint returns nil for unknown areaID**),
@@ -103,10 +113,15 @@ Ascension ships a **modified TomTom r240**. Its API differs from stock wrath Tom
   follow its pattern; if not, creating one is welcome.
 - In-game loop: edit → `/reload` → check with `/console scriptErrors 1` on.
   SavedVariables land in `WTF/Account/<acct>/SavedVariables/AscensionTreasuresDB.lua`.
-- Reference addons available locally (read-only study material): TomTom,
-  APIDocumentation, LootCollector (Detect/Toast/ProximityList patterns),
-  HandyNotes 1.1.5 (pin recycling), HandyNotes_Ascension_POI (data source).
-  Adjust paths in prompts to wherever Cesar keeps them.
+- Reference addons (read-only study material): TomTom, APIDocumentation,
+  HandyNotes 1.1.5, HandyNotes_Ascension_POI, GatherMate2(+_Data), Routes,
+  SilverDragon, Storyline, pfQuest — all in
+  `C:\Ascension\Launcher\resources\ascension-live\Interface\AddOns`.
+  LootCollector is extracted at `references/LootCollector` in this repo
+  (gitignored; Detect/Toast/ProximityList patterns, plus Arrow.lua compass and
+  Comm/DBSync sync references). Distilled source analysis lives in
+  `docs/api-notes.md`; the v0.5 bug review + in-game verification checklist in
+  `docs/v0.5-findings.md` (2026-07-12).
 
 ## Roadmap / intentions
 
